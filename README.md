@@ -1,19 +1,16 @@
 # Klasifikasi Penutup Lahan Menggunakan Random Forest pada Citra Sentinel-2 di Google Earth Engine
-
-| | |
-|---|---|
-| **Judul Tugas** | Klasifikasi Tutupan Lahan |
-| **Nama** | Muhammad Raihan Nur |
-| **NIM** | V126241006 |
-| **Mata Kuliah** | [Praktek Pemgrograman Spasial |
+||Klasifikasi Tutupan Lahan |
+| Muhammad Raihan Nur |
+| V126241006 |
+| Praktek Pemgrograman Spasial |
 
 ## 1. Tautan Penting
 
-- **Script Google Earth Engine:** [ISI LINK SCRIPT GEE]
+- **Script Google Earth Engine:** https://code.earthengine.google.com/9d7be1596e9a915d13902fe44af00b18
 
 ## 2. Latar Belakang
 
-[ISI NAMA LOKASI] dipilih sebagai area kajian karena [ISI ALASAN, misalnya: memiliki keragaman tutupan lahan yang tinggi mulai dari hutan, pertanian, permukiman, hingga badan air, serta mengalami tekanan alih fungsi lahan]. Variasi topografi dan tutupan lahan di wilayah ini membuatnya menarik untuk diuji dengan klasifikasi berbasis citra satelit multispektral.
+Mamasa dipilih sebagai area kajian karena memiliki tutupan lahan yang sangat tinggi mulai dari hutan, pertanian, serta mengalami tekanan alih fungsi lahan. Variasi topografi dan tutupan lahan di wilayah ini membuatnya menarik untuk diuji dengan klasifikasi berbasis citra satelit multispektral.
 
 Informasi penutup lahan penting untuk perencanaan tata ruang, pemantauan alih fungsi lahan, pengelolaan sumber daya air, mitigasi bencana, serta penghitungan stok karbon. Peta penutup lahan yang akurat dan mutakhir membantu pemerintah daerah, peneliti, dan masyarakat mengambil keputusan berbasis data. Survei lapangan saja tidak efisien untuk wilayah seluas ini, sehingga penginderaan jauh menjadi pilihan yang praktis.
 
@@ -21,18 +18,18 @@ Tugas ini menggunakan citra Sentinel-2 yang memiliki resolusi spasial 10-20 m da
 
 ## 3. Tujuan
 
-1. Membuat peta penutup lahan [ISI NAMA LOKASI] dengan lima kelas menggunakan algoritma Random Forest pada citra Sentinel-2.
+1. Membuat peta penutup lahan Mamasa dengan lima kelas menggunakan algoritma Random Forest pada citra Sentinel-2.
 2. Menentukan kombinasi hiperparameter Random Forest terbaik melalui *grid search*.
 3. Mengevaluasi akurasi klasifikasi (overall accuracy, kappa, producer's accuracy, dan user's accuracy) menggunakan data uji independen.
 4. Mengidentifikasi prediktor yang paling berkontribusi dan menghitung luas tiap kelas penutup lahan.
 
 ## 4. Area Kajian
 
-Area kajian berada di [ISI LOKASI ADMINISTRATIF, misalnya kabupaten/provinsi] dengan luas **3.028,92 km²** (sekitar 302.892 ha). Karakteristik lahan: [ISI DESKRIPSI, misalnya kisaran elevasi, dominasi tutupan lahan, kondisi iklim, dan aktivitas manusia yang menonjol].
+Area kajian berada di kabupaten Mamasa dengan luas **3.028,92 km²** (sekitar 302.892 ha). Karakteristik lahan: kisaran elevasi, dominasi tutupan lahan, kondisi iklim, dan aktivitas manusia yang menonjol
 
-![Gambar 01 - Area kajian](gambar/01_area_kajian.png)
+Gambar 01 - Area kajian
 
-*Gambar 01. Peta area kajian.*
+<img width="907" height="751" alt="01_lokasi_kajian" src="https://github.com/user-attachments/assets/0c09936b-cd06-43d6-868c-b1f66c676cf0" />
 
 ## 5. Data dan Prediktor
 
@@ -40,11 +37,9 @@ Area kajian berada di [ISI LOKASI ADMINISTRATIF, misalnya kabupaten/provinsi] de
 
 | Dataset | Sensor | Tanggal/Periode | Resolusi | Sumber |
 |---|---|---|---|---|
-| Sentinel-2 Surface Reflectance (Harmonized) | MSI | [ISI PERIODE] (29 citra tersedia setelah penyaringan) | 10-20 m | Copernicus / ESA melalui GEE (`COPERNICUS/S2_SR_HARMONIZED`) |
-| Data elevasi | [ISI, misalnya SRTM] | [ISI] | [ISI, misalnya 30 m] | [ISI, misalnya `USGS/SRTMGL1_003`] |
-| Slope | Turunan data elevasi (`ee.Terrain.slope`) | - | [ISI] | Dihitung di GEE |
-| Sampel latih dan uji | Digitasi visual | [ISI] | - | Dibuat sendiri berdasarkan citra resolusi tinggi/komposit Sentinel-2 |
-
+| Sentinel-2 Surface Reflectance (Harmonized) | MSI | '2025-01-01 - 2025-07-01 (29 citra tersedia setelah penyaringan) | 10-20 m | Copernicus / ESA melalui GEE (`COPERNICUS/S2_SR_HARMONIZED`) 
+| Slope | Turunan data elevasi (`ee.Terrain.slope`) | 
+| Sampel latih dan uji | Digitasi visual |  
 ### 5.2 Prediktor
 
 Jumlah prediktor yang digunakan adalah **14**.
@@ -68,8 +63,8 @@ Jumlah prediktor yang digunakan adalah **14**.
 
 ### 5.3 Pra-pemrosesan
 
-- **Filter spasial dan temporal:** koleksi Sentinel-2 dipotong dengan batas area kajian dan periode [ISI PERIODE], dengan batas tutupan awan [ISI, misalnya < 20%].
-- **Masking awan:** piksel awan dan bayangan awan dihilangkan menggunakan [ISI METODE, misalnya band QA60 / SCL / Cloud Score+].
+- **Filter spasial dan temporal:** koleksi Sentinel-2 dipotong dengan batas area kajian dan periode 2025-01-01 - 2025-07-01, dengan batas tutupan awan.
+- **Masking awan:** piksel awan dan bayangan awan dihilangkan 
 - **Komposit median:** citra yang tersedia (29 citra) digabung dengan reduktor median sehingga diperoleh satu citra bebas awan yang mewakili periode kajian dan lebih tahan terhadap *outlier*.
 - **Penskalaan:** nilai reflektansi dikonversi ke skala 0-1 (dibagi 10.000) sebelum penghitungan indeks.
 - **Penghitungan indeks dan penggabungan:** indeks spektral dan data topografi ditambahkan sebagai band sehingga terbentuk citra 14 band prediktor.
@@ -80,15 +75,15 @@ Jumlah prediktor yang digunakan adalah **14**.
 
 | Kelas | Nama | Ciri Visual (Komposit Natural/False Color) |
 |---|---|---|
-| 1 | [ISI NAMA KELAS 1] | [ISI CIRI VISUAL] |
-| 2 | [ISI NAMA KELAS 2] | [ISI CIRI VISUAL] |
-| 3 | [ISI NAMA KELAS 3] | [ISI CIRI VISUAL] |
-| 4 | [ISI NAMA KELAS 4] | [ISI CIRI VISUAL] |
-| 5 | [ISI NAMA KELAS 5] | [ISI CIRI VISUAL] |
+| 1 | Hutan / vegetasi rapat	 | Hijau gelap, tekstur kasar dan tidak beraturan; merah tua pekat pada false color |
+| 2 | Badan Air | Biru gelap hingga hitam, tekstur halus; hitam atau biru tua pada false color. |
+| 3 | Lahan Terbuka | Cokelat muda hingga putih keabuan, tekstur halus, tanpa vegetasi. |
+| 4 | Lahan Terbangun | Abu-abu hingga putih, pola blok tidak teratur, dekat jaringan jalan; cyan atau abu-abu pada false color.|
+| 5 | Sawah| Pola petak teratur, warna hijau muda hingga cokelat atau keabuan tergantung fase tanam; merah muda pada false color saat tanaman tumbuh. |
 
 ### 6.2 Pengambilan Sampel dan Pembagian Data
 
-Sampel dikumpulkan melalui [ISI CARA, misalnya digitasi titik/poligon secara visual pada citra resolusi tinggi dan komposit Sentinel-2]. Nilai 14 prediktor diekstraksi pada tiap sampel.
+Sampel dikumpulkan melalui digitasi titik/poligon di qgis secara visual pada citra resolusi tinggi dan komposit Sentinel-2]. 
 
 | Kelas | Sampel Latih | Sampel Uji (dari baris confusion matrix) |
 |---|---|---|
@@ -99,7 +94,7 @@ Sampel dikumpulkan melalui [ISI CARA, misalnya digitasi titik/poligon secara vis
 | 5 | 282 | 91 |
 | **Total** | **1.164** | **320** |
 
-Skema pembagian: data latih dan data uji dipisahkan sebagai dua himpunan sampel independen, sehingga evaluasi akhir menggunakan 320 sampel yang tidak dipakai untuk melatih model. Untuk tuning hiperparameter, data latih dibagi lagi secara acak (sekitar 70:30) menjadi **819** baris data latih tuning dan **341** baris data tes tuning. Selisih 4 baris dari total 1.164 kemungkinan berasal dari sampel yang dibuang karena memiliki nilai prediktor kosong. [PERIKSA KEMBALI DI SCRIPT]
+Skema pembagian: data latih dan data uji dipisahkan sebagai dua himpunan sampel independen, sehingga evaluasi akhir menggunakan 320 sampel yang tidak dipakai untuk melatih model. Untuk tuning hiperparameter, data latih dibagi lagi secara acak (sekitar 70:30) menjadi **819** baris data latih tuning dan **341** baris data tes tuning. Selisih 4 baris dari total 1.164 kemungkinan berasal dari sampel yang dibuang karena memiliki nilai prediktor kosong. 
 
 ### 6.3 Parameter Random Forest
 
@@ -108,7 +103,7 @@ Hiperparameter ditentukan dengan *grid search* 5 × 5 = 25 kombinasi:
 - `numberOfTrees`: 100, 200, 300, 400, 500
 - `variablesPerSplit`: 2, 4, 6, 8, 10
 
-**Kombinasi terbaik: `numberOfTrees` = 300 dan `variablesPerSplit` = 8**, dengan overall accuracy pada data tes tuning sebesar **0,903**. [PERIKSA: sesuaikan dengan properti *Feature 13* pada console. Kombinasi 400 pohon dengan 8 variabel juga menghasilkan 0,903.]
+**Kombinasi terbaik: `numberOfTrees` = 300 dan `variablesPerSplit` = 8**, dengan overall accuracy pada data tes tuning sebesar **0,903**.
 
 Alasan: akurasi naik dari 0,868 (100 pohon, 2 variabel) hingga sekitar 0,90 dan cenderung mendatar setelah 300 pohon, sehingga penambahan pohon tidak lagi efektif dan hanya menambah waktu komputasi. Nilai `variablesPerSplit` = 8 memberi hasil terbaik; nilai terlalu kecil (2-4) membuat pohon kurang ekspresif, sedangkan nilai 10 sudah mendekati seluruh prediktor sehingga keragaman antar pohon menurun.
 
@@ -126,16 +121,8 @@ Alasan: akurasi naik dari 0,868 (100 pohon, 2 variabel) hingga sekitar 0,90 dan 
 ## 7. Hasil
 
 ### 7.1 Peta Klasifikasi
-
-![Gambar 05 - Peta klasifikasi](gambar/05_peta_klasifikasi.png)
-
-*Gambar 05. Peta penutup lahan hasil klasifikasi Random Forest.* [ISI KETERANGAN: pola sebaran tiap kelas, misalnya kelas dominan di bagian mana dan di mana kelas lain terkonsentrasi.]
-
+<img width="1285" height="761" alt="05_peta_klasifikasi" src="https://github.com/user-attachments/assets/20404655-9c6a-4434-b071-463d1719a0df" />
 ### 7.2 Feature Importance
-
-![Gambar 07 - Feature importance](gambar/07_feature_importance.png)
-
-*Gambar 07. Kontribusi relatif prediktor.*
 
 | Peringkat | Prediktor | Importance |
 |---|---|---|
@@ -160,7 +147,8 @@ Elevasi menjadi prediktor paling berpengaruh dengan selisih yang jelas dari pred
 
 ![Gambar 06 - Confusion matrix](gambar/06_confusion_matrix.png)
 
-*Gambar 06. Confusion matrix (baris = data referensi, kolom = hasil klasifikasi).*
+<img width="462" height="737" alt="06_confusion_matrix" src="https://github.com/user-attachments/assets/fba52b7b-b73f-4239-a35e-5e7cc77a7005" />
+
 
 | Referensi \ Prediksi | 1 | 2 | 3 | 4 | 5 | Total |
 |---|---|---|---|---|---|---|
@@ -188,20 +176,19 @@ Dari 320 sampel uji, 295 terklasifikasi benar sehingga overall accuracy mencapai
 
 ### 7.4 Luas Tiap Kelas
 
-| Kelas | Nama | Luas (ha) | Persentase |
+| Kelas | Nama | Luas (ha) 
 |---|---|---|---|
-| 1 | [ISI] | [ISI DARI TABEL CONSOLE] | [ISI] |
-| 2 | [ISI] | [ISI] | [ISI] |
-| 3 | [ISI] | [ISI] | [ISI] |
-| 4 | [ISI] | [ISI] | [ISI] |
-| 5 | [ISI] | [ISI] | [ISI] |
-| **Total** | | [ISI, sekitar 302.892] | 100% |
+| 1 | Vegetasi | 3778.458483374916
+| 2 | Badan Air | 3778.458483374916
+| 3 | Lahan Terbuka | 29564.793041930185
+| 4 | Lahan Terbangun | 9828.10583985489
+| 5 | Sawah | 10368.643062343186
 
 ## 8. Pembahasan
 
-**Kelas dengan akurasi tertinggi dan terendah.** Berdasarkan producer's accuracy, kelas 1 tertinggi (98,63%) karena hanya 1 dari 73 sampel referensinya yang salah dikenali, dan ciri spektralnya [ISI ALASAN, misalnya khas dan homogen]. Kelas 2 terendah (82,22%) karena 8 dari 45 sampelnya salah klasifikasi. Berdasarkan user's accuracy, kelas 5 tertinggi (94,38%) dan kelas 2 serta kelas 3 relatif lebih rendah (sekitar 90%).
+**Kelas dengan akurasi tertinggi dan terendah.** Berdasarkan producer's accuracy, kelas 1 tertinggi (98,63%) karena hanya 1 dari 73 sampel referensinya yang salah dikenali, dan ciri spektralnya misalnya khas dan homogen. Kelas 2 terendah (82,22%) karena 8 dari 45 sampelnya salah klasifikasi. Berdasarkan user's accuracy, kelas 5 tertinggi (94,38%) dan kelas 2 serta kelas 3 relatif lebih rendah (sekitar 90%).
 
-**Kelas yang sering tertukar.** Kesalahan terbesar terjadi antara kelas 2 dan kelas 5 (4 sampel kelas 2 diprediksi sebagai kelas 5, dan 4 sampel kelas 5 diprediksi sebagai kelas 2), serta kelas 3 yang 4 sampelnya diprediksi sebagai kelas 1. [ISI PENYEBAB sesuai nama kelas, misalnya: kemiripan respons spektral, kondisi transisi antar tutupan, atau campuran objek dalam satu piksel 10-20 m. Contoh umum: lahan terbuka vs lahan terbangun karena sama-sama memiliki pantulan SWIR tinggi dan NDVI rendah.]
+**Kelas yang sering tertukar.** Kesalahan terbesar terjadi antara kelas 2 dan kelas 5 (4 sampel kelas 2 diprediksi sebagai kelas 5, dan 4 sampel kelas 5 diprediksi sebagai kelas 2), serta kelas 3 yang 4 sampelnya diprediksi sebagai kelas 1. kemiripan respons spektral, kondisi transisi antar tutupan, atau campuran objek dalam satu piksel 10-20 m. Contoh umum: lahan terbuka vs lahan terbangun karena sama-sama memiliki pantulan SWIR tinggi dan NDVI rendah.
 
 **Pengaruh prediktor.** Elevasi memberi kontribusi tertinggi, menandakan bahwa sebaran kelas di area kajian sangat dipengaruhi oleh ketinggian, dan data topografi melengkapi informasi spektral. NDRE dan band SWIR (B12, B11) juga penting karena membedakan kondisi vegetasi dan material permukaan. Slope dan MNDWI berada di tengah. Indeks BSI, NDBI, dan B8 memiliki importance terendah, kemungkinan karena informasinya sudah terwakili band dan indeks lain yang berkorelasi. Perlu dicatat bahwa importance bersifat relatif dan tidak menunjukkan hubungan sebab-akibat.
 
@@ -213,7 +200,7 @@ Dari 320 sampel uji, 295 terklasifikasi benar sehingga overall accuracy mencapai
 
 ## 9. Kesimpulan
 
-Klasifikasi penutup lahan di [ISI NAMA LOKASI] menggunakan Random Forest dengan 14 prediktor (band Sentinel-2, indeks spektral, elevasi, dan slope) menghasilkan overall accuracy 92,19% dan kappa 0,90 pada data uji independen. Hiperparameter terbaik hasil *grid search* adalah 300 pohon dengan 8 variabel per pemisahan. Elevasi, NDRE, dan B12 menjadi prediktor yang paling berpengaruh.
+Klasifikasi penutup lahan di Mamasa menggunakan Random Forest dengan 14 prediktor (band Sentinel-2, indeks spektral, elevasi, dan slope) menghasilkan overall accuracy 92,19% dan kappa 0,90 pada data uji independen. Hiperparameter terbaik hasil *grid search* adalah 300 pohon dengan 8 variabel per pemisahan. Elevasi, NDRE, dan B12 menjadi prediktor yang paling berpengaruh.
 
 Kelas 1 dikenali paling baik, sedangkan kelas 2 paling rendah akibat tertukar dengan kelas lain, terutama kelas 5. Secara keseluruhan, hasil ini cukup andal untuk pemetaan penutup lahan tingkat regional, dan dapat ditingkatkan melalui penambahan sampel, pengendalian awan yang lebih baik, serta penambahan data pendukung.
 
