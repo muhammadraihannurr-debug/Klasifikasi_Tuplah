@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Judul Tugas** | [ISI JUDUL TUGAS] |
-| **Nama** | [ISI NAMA] |
-| **NIM** | [ISI NIM] |
-| **Mata Kuliah** | [ISI MATA KULIAH] |
+| **Judul Tugas** | Klasifikasi Tutupan Lahan |
+| **Nama** | Muhammad Raihan Nur |
+| **NIM** | V126241006 |
+| **Mata Kuliah** | [Praktek Pemgrograman Spasial |
 
 ## 1. Tautan Penting
 
