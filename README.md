@@ -204,12 +204,4 @@ Klasifikasi penutup lahan di Mamasa menggunakan Random Forest dengan 14 predikto
 
 Kelas 1 dikenali paling baik, sedangkan kelas 2 paling rendah akibat tertukar dengan kelas lain, terutama kelas 5. Secara keseluruhan, hasil ini cukup andal untuk pemetaan penutup lahan tingkat regional, dan dapat ditingkatkan melalui penambahan sampel, pengendalian awan yang lebih baik, serta penambahan data pendukung.
 
-## 10. Cara Menjalankan Ulang
 
-1. Buka link script GEE pada bagian 1 dan salin ke akun Google Earth Engine Anda (atau buka langsung di Code Editor).
-2. Pastikan aset yang dibutuhkan (batas area kajian dan sampel) dapat diakses; jika menggunakan aset pribadi, bagikan atau unggah ulang aset tersebut dan ubah path-nya di script.
-3. Atur periode citra, batas tutupan awan, dan nama aset pada bagian parameter di awal script.
-4. Klik **Run** dan tunggu hingga proses selesai. Hasil ditampilkan di tab **Console** (jumlah citra, sampel, grid search, confusion matrix, akurasi, feature importance, luas kelas) dan di peta.
-5. Jika diperlukan, jalankan tugas ekspor di tab **Tasks** untuk menyimpan peta klasifikasi.
-6. Simpan tangkapan layar hasil sebagai gambar 01, 05, 06, dan 07, lalu letakkan di folder `gambar/`.
-7. Untuk hasil yang identik, gunakan `seed` yang sama pada pembagian data dan pelatihan Random Forest sesuai yang ada di script.
